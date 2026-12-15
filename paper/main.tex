@@ -1,0 +1,140 @@
+\documentclass[10pt]{article}
+\usepackage[left=.97in,right=.97in,top=.86in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Polynomial Domains Cannot Give a Quadratic\texorpdfstring{\\}{ }Transductive Mistake Gap}
+\author{Lane 52 research contribution}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the polynomial-domain question in Chase, Hanneke, Moran,
+and Shafer (NeurIPS 2025, Section 3, item 2) in the negative.
+If a binary class on a domain of size \(N\) shatters a Littlestone tree of
+depth \(d\) and its deterministic realizable transductive mistake bound
+is \(m\), then \(2^d \leq \sum_{j=0}^{m}\binom{N}{j}\).
+On a polynomial domain this forces \(\Omega(d/\log d)\) mistakes; an
+\(O(\sqrt d)\) bound requires \(\exp(\Omega(\sqrt d))\) domain points.
+The proof fixes one order and encodes each hypothesis by its mistake
+locations.
+\end{abstract}
+
+\section{The question}
+Chase et al.~\cite{chase} show a quadratic gap between standard and
+transductive online learning: some classes with Littlestone dimension
+\(d\) have worst-case transductive mistake bound \(O(\sqrt d)\).
+Their construction uses an exponentially large domain. We consider their
+question of whether such a mistake bound can hold on a domain of size
+\(\operatorname{poly}(d)\). The sequence in the transductive game is
+announced in full before play. Its order is fixed, each prediction is
+binary, and the true label is revealed after each prediction. Realizability
+means all the revealed labels agree with a common hypothesis.
+
+The negative answer is a consequence of the classical domain-size bound
+of Ben-David, Kushilevitz, and Mansour~\cite[Theorem 5]{bkm}: the standard
+mistake bound on a domain of size \(N\) exceeds the self-directed
+mistake bound by at most an \(O(\log(N+1))\) factor, and self-directed
+play only helps the learner. Their proof also contains a binomial leaf count and a
+mistake-location encoding. We give a direct fixed-order proof and make the
+quantitative implication for the NeurIPS question explicit.
+
+\section{Counting mistake locations}
+\begin{theorem}\label{thm:ball}
+Let \(\mathcal H\subseteq\{0,1\}^{\mathcal X}\), where
+\(|\mathcal X|=N<\infty\), and suppose \(\mathcal H\) shatters a
+complete binary Littlestone tree of depth \(d\).
+If some deterministic learner makes at most \(m\) mistakes on
+every realizable labeling of one fixed enumeration of \(\mathcal X\),
+then
+\[
+  2^d\leq |\mathcal H|\leq \sum_{j=0}^{m}\binom Nj\leq (N+1)^m .
+\]
+Here \(\binom Nj=0\) for \(j>N\). In particular the bound holds for a
+learner with worst-case transductive mistake bound \(m\).
+\end{theorem}
+
+\begin{proof}
+For every one of the \(2^d\) leaves of a shattered tree, choose one
+consistent hypothesis. Two distinct leaves separate at a common internal
+node. Their hypotheses disagree at the instance labeling that node, so the
+selected hypotheses are distinct. This proves the lower bound.
+
+Announce the enumeration \(x_1,\dots,x_N\) and fix the learner.
+For each \(h\in\mathcal H\), run it with labels \(h(x_i)\).
+Record the set \(S(h)\subseteq\{1,\dots,N\}\) of mistake positions.
+To decode a record, regenerate each prediction in order. At a position
+outside \(S(h)\), take the prediction as the label; inside \(S(h)\), take
+its flip. Feed each recovered label back to the learner. By
+induction, each simulated prediction equals the original prediction,
+since the public sequence and the earlier labels are the same; any earlier
+predictions or internal state are also reproduced by determinism.
+So the record determines the entire labeling of \(\mathcal X\), hence
+determines \(h\). Only records of size at most \(m\) occur.
+
+Finally, a subset of size at most \(m\) can be encoded by listing its
+elements in increasing order and padding to length \(m\) with zero, a
+symbol outside \(\{1,\dots,N\}\). This gives the last inequality.
+\end{proof}
+
+\section{Consequences}
+If \(d>0\), then \(N\geq d\) (since \(|\mathcal H|\leq 2^N\)) and
+\(m\geq 1\). The theorem gives
+\[
+  m \geq \frac{d}{\log_2(N+1)}.
+\]
+Thus \(N\leq A d^k\) for fixed constants \(A,k\) implies
+\(m=\Omega(d/\log d)\), which is not \(O(\sqrt d)\).
+Equivalently, \(m\leq C\sqrt d\) implies
+\(N+1\geq 2^{\sqrt d/C}\). This disproves the proposed polynomial-domain
+possibility without imposing a running-time restriction on the learner.
+
+A stronger finite-size bound retains the binomial sum. If \(1\leq m\leq N\),
+take \(x=m/N\). Since \(x^j\geq x^m\) for \(0\leq j\leq m\),
+\[
+  2^d\leq \sum_{j=0}^{m}\binom Nj
+  \leq x^{-m}(1+x)^N \leq (eN/m)^m .
+\]
+Consequently \(N\geq (m/e)2^{d/m}\). One can use any known upper bound
+on the number of mistakes for \(m\) here, as long as it is at most \(N\).
+The argument gives a necessary domain size, not a construction or a full
+characterization of achievable gaps.
+
+\begin{remark}[Independent route and scope]
+In the deterministic model, the transductive mistake bound is at least the
+VC dimension: announce the points of a shattered set and reveal the
+opposite of each prediction. Every resulting labeling is realizable.
+Sauer's lemma~\cite{sauer} then gives the same binomial upper bound.
+The direct encoding proof needs neither the Sauer lemma nor an adaptive
+adversary. For a randomized expected bound \(m\) on each fixed labeling,
+choose a target uniformly from \(\mathcal H\), independently of the coins.
+Markov's inequality gives probability at least one half of at most
+\(\lfloor 2m\rfloor\) mistakes (the case \(m=0\) is immediate).
+Conditional on any fixed random tape, at most
+\(\sum_{j=0}^{\lfloor 2m\rfloor}\binom Nj\) targets can have that many
+mistakes. Averaging yields
+\(2^{d-1}\leq \sum_{j=0}^{\lfloor 2m\rfloor}\binom Nj\), so the same
+polynomial-domain obstruction holds in that variant. The Lean artifact
+checks the deterministic argument, not this extension.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{chase}
+Zachary Chase, Steve Hanneke, Shay Moran, and Jonathan Shafer.
+\newblock Optimal Mistake Bounds for Transductive Online Learning.
+\newblock \emph{Advances in Neural Information Processing Systems}, 38,
+2025. \href{https://doi.org/10.52202/085713-5090}{doi:10.52202/085713-5090}.
+\bibitem{bkm}
+Shai Ben-David, Eyal Kushilevitz, and Yishay Mansour.
+\newblock Online Learning versus Offline Learning.
+\newblock \emph{Machine Learning}, 29:45--63, 1997.
+\href{https://doi.org/10.1023/A:1007465907571}{doi:10.1023/A:1007465907571}.
+\bibitem{sauer}
+Norbert Sauer.
+\newblock On the density of families of sets.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 13(1):145--147,
+1972. \href{https://doi.org/10.1016/0097-3165(72)90019-2}{doi:10.1016/0097-3165(72)90019-2}.
+\end{thebibliography}
+\end{document}

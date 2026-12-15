@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this version if you use the proof or verification artifacts."
+type: software
+title: "Polynomial Domains Cannot Give a Quadratic Transductive Mistake Gap"
+authors:
+  - name: "Lane 52 research contributors"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+keywords:
+  - transductive online learning
+  - Littlestone dimension
+  - mistake bounds
+  - Lean 4

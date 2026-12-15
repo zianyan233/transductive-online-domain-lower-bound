@@ -1,0 +1,26 @@
++ lake build
+⚠ [1990/1992] Built DomainTradeoff (2.4s)
+warning: DomainTradeoff.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Algebra.Order.Ring.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1991/1992] Ran DomainTradeoff:irArts
+warning: DomainTradeoff.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Algebra.Order.Ring.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DomainTradeoff.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1992 jobs).
+exit=0
++ lake env lean Audit.lean
+'DomainTradeoff.pow_le_card_of_shatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DomainTradeoff.mistakes_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DomainTradeoff.binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DomainTradeoff.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DomainTradeoff.polynomial_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

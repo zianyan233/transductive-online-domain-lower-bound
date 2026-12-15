@@ -1,0 +1,10 @@
+n=0: 1 strategies; inverse and binomial layers exact
+n=1: 2 strategies; inverse and binomial layers exact
+n=2: 8 strategies; inverse and binomial layers exact
+n=3: 128 strategies; inverse and binomial layers exact
+n=4: 32768 strategies; inverse and binomial layers exact
+n=0: 1 nonempty classes, 1 exact equalities
+n=1: 3 nonempty classes, 3 exact equalities
+n=2: 15 nonempty classes, 5 exact equalities
+n=3: 255 nonempty classes, 9 exact equalities
+PASS: 525349 strategy/label pairs and 274 classes
