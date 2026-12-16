@@ -9,6 +9,7 @@ authors:
 version: "2.0.0"
 date-released: "2026-12-16"
 repository-code: "https://github.com/zianyan233/transductive-online-domain-lower-bound"
+doi: "10.5281/zenodo.25278741"
 license: MIT
 keywords:
   - transductive online learning

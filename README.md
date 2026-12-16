@@ -2,7 +2,7 @@
 
 **Yuanhongde Wang** · Preprint v2.0.0 · 16 December 2026
 
-[Paper](paper/main.pdf) · [Problem source](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10) · [Scope and prior work](TARGET.md) · [Lean proof](lean/Optimum.lean) · [Exact checks](verification/README.md) · [Adversarial checks](REVIEW.md)
+[Paper](paper/main.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25278741) · [Problem source](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10) · [Scope and prior work](TARGET.md) · [Lean proof](lean/Optimum.lean) · [Exact checks](verification/README.md) · [Adversarial checks](REVIEW.md)
 
 How much can a learner save by knowing the sequence of instances before seeing their labels? For a binary class with Littlestone dimension $d$, the best possible deterministic mistake bound is of order $\sqrt d$ if domain size is unconstrained. [Chase, Hanneke, Moran and Shafer (NeurIPS 2025, §3 item 2)](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10) ask how this changes with the number of available instances.
 
