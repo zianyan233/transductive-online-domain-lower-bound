@@ -1,14 +1,26 @@
 cff-version: 1.2.0
-message: "Cite this version if you use the proof or verification artifacts."
+message: "Please cite the manuscript and use this archive to reproduce the proofs."
 type: software
-title: "Polynomial Domains Cannot Give a Quadratic Transductive Mistake Gap"
+title: "The domain-size tradeoff in transductive online learning"
 authors:
-  - name: "Lane 52 research contributors"
-version: "1.0.0"
-date-released: 2026-12-15
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "2.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/zianyan233/transductive-online-domain-lower-bound"
 license: MIT
 keywords:
   - transductive online learning
   - Littlestone dimension
-  - mistake bounds
+  - deterministic mistake bounds
   - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "The domain-size tradeoff in transductive online learning"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  url: "https://github.com/zianyan233/transductive-online-domain-lower-bound/blob/main/paper/main.pdf"

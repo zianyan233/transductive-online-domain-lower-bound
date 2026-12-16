@@ -1,0 +1,146 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command_flags": [
+    "-j1",
+    "-DwarningAsError=true"
+  ],
+  "cold_project_build": true,
+  "source_sha256": {
+    "Cover": "20836a53afca938874f7d950bae96e43ec1e6cc12a5a6929a9d60fff930511be",
+    "Decoder": "0c0a4669bad974aa09995845b28e74ce7ef11fcd6ac009f2f54cc1d2498ebc8b",
+    "Weight": "e37f70014c4a3259274724315761cdcba92b26a513af33e858567f3e3a53a7ab",
+    "Game": "c60f9eb0d69550858bbad871d2dc69dbc595f9941fcf1d68918e751462fc04c0",
+    "Count": "fd8199e055f153d733e758a43f60c006383af5373be10e983128bbed7eef6c8e",
+    "Packing": "dbf94c62b3517af17c62225b625103e6ab8cfc4bcd77e0aea1530a67e37956c2",
+    "Noise": "4dd7c9e2970944623c3dc95c88eb17c9666b240970f616a1768c8637ac1fb267",
+    "Scale": "218a93d18cb41fb5be65809d27ac6b9501ffe69715949908f86c8867c29a30f7",
+    "Repeat": "5bf6140ba482e790cde005e4b4575c6ae7b33dc3704ce75c79d45c1999528851",
+    "Family": "005d19af6e6e39df5bb595f55f5c9f1c55c23bb4d73720192205529eabf408cd",
+    "Product": "691fef1d719a5d53d4359577eeb6fe45111f6596d3ae48202a5f7a1e9251a8ae",
+    "Budget": "eccaeaf6c78411278299a47e304ff922a221b30dd0735d9ef8ecd76b65b4d1c2",
+    "Lower": "b38c60c850f19ff8cb861b10237cfb90f01d686dd351945e51e552b45ee6079e",
+    "Branch": "78472af036f9a702126f57cb9ef9b621379d2708aac6ac03337f436177ed75d5",
+    "Frontier": "f9484a8371b89d414b38f28f07db2fb5afc10e6af1a5fcf449bb0b025c9c2179",
+    "Tradeoff": "d73fad988e63ade4a8ff23ba0380c27ee0930f8ae1450b6a97665110e75aedb8",
+    "Universal": "187c245d409f9c0474ff489bd3a1ebd409599a7135dc9cc215df006aeddce439",
+    "Optimum": "39c08cd60b3d2ce032403569dea20fb8c72c14f490b33216230cfa1a89ca672b",
+    "Probe": "d8da3a7b3e6994aa1675cf63a520df29dea929912dd6f595418f0eeed669c7a3"
+  },
+  "runs": [
+    {
+      "module": "Cover",
+      "returncode": 0,
+      "seconds": 2.1174,
+      "max_rss_kib": 852576
+    },
+    {
+      "module": "Decoder",
+      "returncode": 0,
+      "seconds": 1.4081,
+      "max_rss_kib": 863880
+    },
+    {
+      "module": "Weight",
+      "returncode": 0,
+      "seconds": 1.9896,
+      "max_rss_kib": 887752
+    },
+    {
+      "module": "Game",
+      "returncode": 0,
+      "seconds": 2.5306,
+      "max_rss_kib": 897104
+    },
+    {
+      "module": "Count",
+      "returncode": 0,
+      "seconds": 1.5207,
+      "max_rss_kib": 887348
+    },
+    {
+      "module": "Packing",
+      "returncode": 0,
+      "seconds": 1.5107,
+      "max_rss_kib": 887736
+    },
+    {
+      "module": "Noise",
+      "returncode": 0,
+      "seconds": 2.3691,
+      "max_rss_kib": 897936
+    },
+    {
+      "module": "Scale",
+      "returncode": 0,
+      "seconds": 2.7387,
+      "max_rss_kib": 958680
+    },
+    {
+      "module": "Repeat",
+      "returncode": 0,
+      "seconds": 1.6323,
+      "max_rss_kib": 880324
+    },
+    {
+      "module": "Family",
+      "returncode": 0,
+      "seconds": 1.6185,
+      "max_rss_kib": 887792
+    },
+    {
+      "module": "Product",
+      "returncode": 0,
+      "seconds": 1.4118,
+      "max_rss_kib": 884184
+    },
+    {
+      "module": "Budget",
+      "returncode": 0,
+      "seconds": 1.8137,
+      "max_rss_kib": 950940
+    },
+    {
+      "module": "Lower",
+      "returncode": 0,
+      "seconds": 1.8275,
+      "max_rss_kib": 964896
+    },
+    {
+      "module": "Branch",
+      "returncode": 0,
+      "seconds": 1.6548,
+      "max_rss_kib": 963916
+    },
+    {
+      "module": "Frontier",
+      "returncode": 0,
+      "seconds": 1.5106,
+      "max_rss_kib": 890832
+    },
+    {
+      "module": "Tradeoff",
+      "returncode": 0,
+      "seconds": 1.3079,
+      "max_rss_kib": 941276
+    },
+    {
+      "module": "Universal",
+      "returncode": 0,
+      "seconds": 1.2204,
+      "max_rss_kib": 886356
+    },
+    {
+      "module": "Optimum",
+      "returncode": 0,
+      "seconds": 1.4136,
+      "max_rss_kib": 893752
+    },
+    {
+      "module": "Probe",
+      "returncode": 0,
+      "seconds": 1.221,
+      "max_rss_kib": 865572
+    }
+  ]
+}

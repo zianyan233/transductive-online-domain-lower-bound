@@ -1,40 +1,42 @@
-# Polynomial Domains Cannot Give a Quadratic Transductive Mistake Gap
+# The domain-size tradeoff in transductive online learning
 
-**Answer: No.** The polynomial-domain question in [Chase, Hanneke, Moran and
-Shafer, NeurIPS 2025, §3 item 2](TARGET.md) has a negative answer. A binary
-class of Littlestone dimension $d$ on a domain of size $N$ forces at least
-$d/\log_2(N+1)$ deterministic transductive mistakes. In particular, a
-polynomial-size domain forces $\Omega(d/\log d)$ mistakes, so a guarantee of
-$O(\sqrt d)$ requires $N=\exp(\Omega(\sqrt d))$.
+**Yuanhongde Wang** · Preprint v2.0.0 · 16 December 2026
 
-Fix one announced enumeration of the domain. The learner's mistake
-positions recover every label by replaying the learner from the beginning,
-which gives the stronger counting bound
-$2^d\leq \sum_{j=0}^{m}\binom{N}{j}$ for a mistake cap $m$.
-The paper credits the pre-existing classical obstruction and encoding by
-Ben-David, Kushilevitz and Mansour (1997) and gives a direct proof for the
-question in the NeurIPS paper. This is not a claim of a new general
-mistake-bound theorem or of publication at NeurIPS.
+[Paper](paper/main.pdf) · [Problem source](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10) · [Scope and prior work](TARGET.md) · [Lean proof](lean/Optimum.lean) · [Exact checks](verification/README.md) · [Adversarial checks](REVIEW.md)
 
-- [Proof (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
-- [Locked statement](TARGET.md) · [Adversarial review](REVIEW.md) · [Status](STATUS.md)
-- [Lean source](lean/DomainTradeoff.lean) · [Axiom audit](lean/Audit.lean) · [Build log](lean/build.log)
-- [Independent exact checks](verification/README.md) · [Replay log](verification/verify.log)
+How much can a learner save by knowing the sequence of instances before seeing their labels? For a binary class with Littlestone dimension $d$, the best possible deterministic mistake bound is of order $\sqrt d$ if domain size is unconstrained. [Chase, Hanneke, Moran and Shafer (NeurIPS 2025, §3 item 2)](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10) ask how this changes with the number of available instances.
+
+## Result
+
+Let $m(d,N)$ be the **minimum over classes** of Littlestone dimension exactly $d$ on $N$ points of their worst-case realizable transductive mistake bounds. For $1\le d\le N$,
+
+$$
+\frac18 \max\left\{\sqrt d,\frac{d}{\log_2(1+N/d)}\right\}
+\le m(d,N)\le
+728 \max\left\{\sqrt d,\frac{d}{\log_2(1+N/d)}\right\}.
+$$
+
+The upper bound requires just one fixed class for each pair $(d,N)$. It is **not** a guarantee for every class: all binary labelings on $d$ free coordinates, extended by zeros elsewhere, can force $d$ mistakes. The learner sees the full unlabeled sequence, repetitions included. Labels may depend on predictions but must remain consistent with one function in the class.
+
+| Domain size as a function of $d$ | Best achievable order |
+| --- | --- |
+| Linear in $d$ | $d$ |
+| $\Theta(d^a)$ with fixed $a>1$ | $d/\log_2 d$ |
+| $\log_2 N=\Omega(\sqrt d)$ | $\sqrt d$ |
+
+**What changed in v2.** The prior version only ruled out polynomial domains at the square-root rate. That obstruction follows from earlier mistake coding. The new part is the matching upper bound throughout the range. It uses a shattered tree with many nodes sharing instances, a one-sided cover of an announced prefix, and a deterministic switch to exact halving. This is not a polynomial-time construction or a determination of the leading constant.
 
 ## Reproduce
 
-Install the Lean version in `lean/lean-toolchain` using Elan. On a fresh
-checkout, run `lake exe cache get` from `lean/` to download the pinned
-Mathlib cache, or let Lake build dependencies from source. Then from the
-repository root run:
+Use Python 3.10 or later and [install the pinned Lean dependencies](lean/README.md). Run from the repository root:
 
 ```sh
-python3 lean/check.py
-python3 verification/check.py
+python3 verification/verify.py | diff -u verification/verify.log -
+python3 verification/audit.py
+./lean/verify.sh
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 
-Lean checks the recursive shattering count, mistake-record injectivity,
-the binomial and power bounds, and the polynomial-domain impossibility
-on an unbounded subsequence. The randomized variant and the sharper bound
-using $e$ are in the paper only.
+[Lean 4.33.1](lean/README.md) checks the integer theorem, including the construction, strategies for arbitrary announcements, and both lower bounds. The [93 theorem reports](lean/build.log) use only standard axioms. The [paper](paper/main.pdf) connects the game predicates to the source definitions and passes to real bounds and asymptotics. The Python replay is a separate stress test of finite instances, not a proof of the universal estimates.
+
+See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE). This is an AI-assisted independent preprint, not a publication at the conference that posed the question. It has not been externally peer reviewed.

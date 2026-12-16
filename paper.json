@@ -1,0 +1,25 @@
+{
+  "title": "The domain-size tradeoff in transductive online learning",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-16",
+  "status": "preprint",
+  "version": "2.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "NeurIPS 2025 · Chase, Hanneke, Moran and Shafer, §3 item 2, p. 10",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10"
+    }
+  ],
+  "abstract": "For integers 1 ≤ d ≤ N, the minimum realizable deterministic transductive mistake bound over binary classes of Littlestone dimension d on N points is Θ(max{√d, d/log₂(1+N/d)}). The lower bounds hold for every class and come from prior work. The matching upper construction compresses tree nodes into layers, controls fresh hits by packing, and decodes sparse labels with two uniform list bounds. In particular log₂ N of order √d suffices; polynomial N does not.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed.",
+  "verification": "Lean 4.33.1 and Mathlib check the integer extremal theorem, including the existence of the compressed class, the game with repeated queries and both lower bounds. All 93 theorem reports use only standard axioms. The link to the published definitions, real-valued rounding and asymptotic consequences are explained in the paper. Python independently checks finite cases.",
+  "github": "https://github.com/zianyan233/transductive-online-domain-lower-bound"
+}

@@ -1,20 +1,13 @@
-STATUS: SOLVED
+# Status
 
-**Target:** NeurIPS 2025, Chase–Hanneke–Moran–Shafer, §3 item 2,
-polynomial-domain question. The answer is **no**.
+**Research preprint · v2.0.0 · 16 December 2026**
 
-For domain size $N$, Littlestone dimension $d$, and a deterministic
-realizable transductive mistake cap $m$, the proof gives
-$2^d \leq \sum_{j=0}^m \binom Nj \leq (N+1)^m$. On polynomial domains this
-forces $\Omega(d/\log d)$ mistakes, ruling out $O(\sqrt d)$. This is a direct
-application of a classical obstruction, with prior art credited in the
-paper and review.
+The result is an order-of-growth answer to [NeurIPS 2025, §3, item 2](https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf#page=10): all domain sizes at fixed Littlestone dimension, optimized over class designs. It is neither a per-class upper bound nor a solution of the other two items.
 
-- Complete proof: [PDF](paper/main.pdf) and [LaTeX](paper/main.tex).
-- Source and adversarial audit: [TARGET.md](TARGET.md) and [REVIEW.md](REVIEW.md).
-- Exact replay passed: 525,349 strategy/label pairs and 274 classes.
-- Locked Lean 4.36.0 + Mathlib build and audit exited 0. No placeholders or
-  errors; audited declarations use only `propext`, `Classical.choice`,
-  and `Quot.sound`. Lake emitted module-style advisories only.
-- No push or email. No claim that the other questions in source §3 or the
-  full optimal tradeoff have been resolved.
+The new claim is the matching upper construction. The known lower bounds are included with independent proofs. See [problem source and prior work](TARGET.md) and the [adversarial checks](REVIEW.md).
+
+- [Paper](paper/main.pdf) and [source](paper/main.tex): six pages.
+- [Formal scope](lean/README.md): 18 proof modules, 93 theorem reports, no additional axioms.
+- [Exact replay](verification/README.md): finite checks only.
+
+AI-assisted manuscript and verification. No external peer review is implied.

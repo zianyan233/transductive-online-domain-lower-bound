@@ -1,11 +1,12 @@
-name = "DomainTradeoff"
-version = "1.0.0"
-defaultTargets = ["DomainTradeoff"]
+name = "domain_tradeoff"
+version = "2.0.0"
+defaultTargets = ["Transductive"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+scope = "leanprover-community"
+rev = "v4.33.1"
 
 [[lean_lib]]
-name = "DomainTradeoff"
+name = "Transductive"
+roots = ["Cover","Decoder","Weight","Game","Count","Packing","Noise","Scale","Repeat","Family","Product","Budget","Lower","Branch","Frontier","Tradeoff","Universal","Optimum"]

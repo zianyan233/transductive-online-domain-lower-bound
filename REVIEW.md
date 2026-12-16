@@ -1,50 +1,14 @@
-# Adversarial review
+# Adversarial checks
 
-## Source and prior art
+These are internal checks of the argument. They are not a report of external peer review.
 
-- The locked question is the final sentence of §3 item 2, NeurIPS 2025.
-  Appendix A.3 defines a deterministic predictor given the entire sequence
-  and only the strict label prefix. The enumeration used in the proof is
-  a legal sequence; the horizon need not be less than the domain size.
-- **Prior-art challenge confirmed.** Ben-David, Kushilevitz and Mansour,
-  *Online Learning versus Offline Learning* (1997), Theorem 5 and its
-  two proofs, already give the domain-size obstruction via the stronger
-  self-directed model and contain both the binomial count and
-  mistake-location coding. The proof here is a direct application to
-  the new formulation and a formal verification, not a priority claim
-  for the underlying bound or method.
-- No change to the printed statement, typo, or encoding-size assumption
-  is used. Domain size is the actual number of distinct instances, not
-  the bit length of their names.
+1. **Reverse the order of optimization.** The lower bound applies to every class. The upper bound is attained by a class chosen before any announcement. If an upper bound for every class were claimed, the free $d$-bit cube padded by zero coordinates would refute it. A learner is not chosen freely after seeing a label: [Strategy](lean/Universal.lean) places its guess before the universal quantifier over the next admissible label.
+2. **Attack small parameters.** The theorem starts at $N=d=1$. Dimension zero is not needed. Positive dimension forces a positive cap since $d\le 2(u+3)u$. When $N=d$, the integer logarithm equals one. The free cube covers the whole small-scale regime $k<16$, including $k=0$, without division by $k$.
+3. **Attack rounding.** Set $\ell=\lfloor\log_2(1+N/d)\rfloor$, $k=\min(\lfloor\sqrt d\rfloor,\lfloor\ell/7\rfloor)$. Replacing $N/d$ by its integer floor does not change whether any integer power of two is at most $1+N/d$. For $k\ge16$, the integer bucket count satisfies $q=2^{6k}\le 2^{7k}-1\le N/d$. Shortening the last block, rather than padding its dimension upward, keeps the cost at exactly $dq$ points before zero padding.
+4. **Force hash collisions.** Two incomparable tree nodes may map to the same instance. A packing violation records $T$ fresh nodes per path; the recorded instances identify levels on the specified paths. Even if instances repeat across paths, the $TR$ node hashes constrained by the record are distinct. The union bound covers records chosen after seeing the hash.
+5. **Challenge the list bounds.** Condition on any fixed hash. The full pattern needs at least $R-h$ off-path agreements per path. The alarm instead needs $T$ off-path positives per path. Distinct paths use independent label entries even at the same point. The two cases cannot be merged: the finite collision example has a positive list of two and a full list of thirty.
+6. **Test the last common level.** An expert stops strictly before the deepest common node. The next bit may differ. The allowance is $T$, not $T-1$, for on-path misses only. The alarm proof needs a **single** set of $2T$ positive misses for all survivors assigned to one expert, not a separate set for each function. One-sidedness ensures this by making all observed errors in a nonempty group positive.
+7. **Test the last update and repeated queries.** Just before the final weighted update an expert has fewer than $2T$ errors. That expert ends with at most $2T$. This gives the $21k$ cap; exact halving costs at most $5k$ more. Repeated instances use the earlier label. Padding a short announced prefix to construct the cover does not reveal any extra labels.
+8. **Challenge the lower-bound adversary.** The layered process constructs its entire sequence before consulting a learner. Its invariant has the order “for every future list, some surviving branch,” not the reverse. It does not choose the announcement from the learner's mistakes. The known coding bound uses one fixed enumeration of the domain.
 
-## Attempts to break the proof
-
-| Objection | Disposition |
-|---|---|
-| The input order could depend on the unknown target and carry label information. | The proof uses the same enumeration for every target. There is no label information in its choice. |
-| Knowing only the error positions cannot recover predictions with internal state. | Determinism and identical public inputs synchronize the learner inductively; the decoder regenerates all predictions and all transitions. |
-| A non-mistake may admit several labels. | It admits only the predicted label. For a mistake there is exactly one alternative because labels are binary. No multiclass conclusion is claimed. |
-| Two hypotheses can share all observed labels. | The sequence enumerates the whole domain. Distinct functions must disagree somewhere. |
-| Tree nodes might repeat, or different branches might use different instances. | Distinct leaves disagree at their first separating node, regardless of repetitions elsewhere. No common coordinate order is assumed in the tree. |
-| Randomized strategies cannot be decoded without knowing the random seed. | The deterministic proof never assumes such a strategy. The optional expected-bound argument counts conditionally on each tape, then averages against an independently uniform target. |
-| Mistakes and shattering depth can be zero. | The binomial statement includes zero. The logarithmic consequence is stated for positive depth, so $N$ and $m$ are positive. |
-| A non-integer or hidden constant could invalidate the asymptotic contradiction. | Increase any positive multiplicative constants/exponents to integer upper bounds. The analytic proof works for every sufficiently large $d$, and the Lean proof rules out the family on an unbounded square subsequence. |
-| A numerical search does not establish the quantified theorem. | The finite replay is diagnostic only. The paper has a general proof, and Lean checks the deterministic counting theorem and family obstruction. |
-
-## Independent routes
-
-1. Direct injection into the binary mistake records of one fixed permutation.
-2. VC shattering forces one mistake per listed point, then Sauer's lemma
-   supplies the binomial upper bound on the number of hypotheses.
-3. The pre-existing self-directed-model inequality implies the same
-   qualitative negative answer. The explicit finite refinement follows
-   from the binomial sum by the generating-function bound in the paper.
-4. The verifier checks an inverse in the full Boolean cube and separately
-   recomputes Littlestone depth and optimal fixed-order prediction costs
-   for every nonempty class through domain size 3.
-
-**Scope:** The polynomial-domain question has a negative answer; exact
-optimal tradeoffs for intermediate or larger domain sizes, and the other
-items in §3, are not settled here. The sharper real-valued estimate and
-optional randomized extension are proved in prose, not asserted as Lean
-results. This review is an internal adversarial audit, not external review.
+See [formal coverage](lean/README.md) and [independent tests](verification/README.md) for the precise division of labor.

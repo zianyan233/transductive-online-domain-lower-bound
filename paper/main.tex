@@ -1,140 +1,416 @@
-\documentclass[10pt]{article}
-\usepackage[left=.97in,right=.97in,top=.86in,bottom=.86in]{geometry}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
-\title{Polynomial Domains Cannot Give a Quadratic\texorpdfstring{\\}{ }Transductive Mistake Gap}
-\author{Lane 52 research contribution}
-\date{}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{31,68,104}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The domain-size tradeoff in transductive online learning},
+ pdfauthor={Yuanhongde Wang}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\LD}{\operatorname{LD}}
+\newcommand{\Mtr}{M_{\mathrm{tr}}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+
+\setlength{\emergencystretch}{2em}
+\title{The domain-size tradeoff in\\transductive online learning}
+\author{Yuanhongde Wang}
+\date{December 2026 \quad$\cdot$\quad Preprint, version 2.0.0}
 \begin{document}
 \maketitle
 \begin{abstract}
-We answer the polynomial-domain question in Chase, Hanneke, Moran,
-and Shafer (NeurIPS 2025, Section 3, item 2) in the negative.
-If a binary class on a domain of size \(N\) shatters a Littlestone tree of
-depth \(d\) and its deterministic realizable transductive mistake bound
-is \(m\), then \(2^d \leq \sum_{j=0}^{m}\binom{N}{j}\).
-On a polynomial domain this forces \(\Omega(d/\log d)\) mistakes; an
-\(O(\sqrt d)\) bound requires \(\exp(\Omega(\sqrt d))\) domain points.
-The proof fixes one order and encodes each hypothesis by its mistake
-locations.
+How small can a binary class of Littlestone dimension $d$ make the
+realizable transductive mistake bound on a domain of $N$ points?
+For the minimum over all such classes, we give the tradeoff up to absolute factors:
+$\Theta(\max\{\sqrt d,d/\log_2(1+N/d)\})$ for all $N\ge d\ge1$.
+The lower bounds hold for every class and follow from earlier work. The
+upper bound is existential, not universal. We hash
+nodes of a shattered tree into separate layers and add independent sparse
+off-path labels. A packing bound on fresh tree nodes produces a small
+one-sided cover for every announced query prefix. Two uniform list bounds
+then let a learner switch from this cover to exact halving even against
+adaptive labels. In particular, $\log_2 N$ of order $\sqrt d$ suffices for
+the square-root mistake bound, while polynomial domain size does not.
 \end{abstract}
 
-\section{The question}
-Chase et al.~\cite{chase} show a quadratic gap between standard and
-transductive online learning: some classes with Littlestone dimension
-\(d\) have worst-case transductive mistake bound \(O(\sqrt d)\).
-Their construction uses an exponentially large domain. We consider their
-question of whether such a mistake bound can hold on a domain of size
-\(\operatorname{poly}(d)\). The sequence in the transductive game is
-announced in full before play. Its order is fixed, each prediction is
-binary, and the true label is revealed after each prediction. Realizability
-means all the revealed labels agree with a common hypothesis.
+\section{Question and result}
 
-The negative answer is a consequence of the classical domain-size bound
-of Ben-David, Kushilevitz, and Mansour~\cite[Theorem 5]{bkm}: the standard
-mistake bound on a domain of size \(N\) exceeds the self-directed
-mistake bound by at most an \(O(\log(N+1))\) factor, and self-directed
-play only helps the learner. Their proof also contains a binomial leaf count and a
-mistake-location encoding. We give a direct fixed-order proof and make the
-quantitative implication for the NeurIPS question explicit.
+In the transductive game, a learner is told the whole unlabeled sequence
+$x_1,\ldots,x_n\in X$ before play. At each round the learner predicts a
+bit; the adversary then announces the true bit, possibly depending on the
+prediction. There must be some $f\in\HH\subseteq\bits^X$ matching all the
+labels. Let $\Mtr(\HH,n)$ denote the minimum worst-case number of mistakes
+of a deterministic learner and $\Mtr(\HH)=\sup_n\Mtr(\HH,n)$.
+Repetitions are allowed. As in \cite[Appendices A.3--A.4]{chms}, there is
+no computational restriction on the learner.
 
-\section{Counting mistake locations}
-\begin{theorem}\label{thm:ball}
-Let \(\mathcal H\subseteq\{0,1\}^{\mathcal X}\), where
-\(|\mathcal X|=N<\infty\), and suppose \(\mathcal H\) shatters a
-complete binary Littlestone tree of depth \(d\).
-If some deterministic learner makes at most \(m\) mistakes on
-every realizable labeling of one fixed enumeration of \(\mathcal X\),
-then
+Write $\LD(\HH)$ for the Littlestone dimension: the largest number of
+query levels in a shattered complete binary tree. Each internal node has
+an instance, and each string specifying a root-to-leaf walk is realized
+by a hypothesis giving its corresponding bits on the visited instances.
+Nodes on different branches need not have distinct instances
+\cite[Definition A.6]{chms}. Such a tree with $d$ query levels requires
+at least $2^d$ functions by the first bit at which two walks differ.
+For $N\ge d\ge 1$ set
 \[
-  2^d\leq |\mathcal H|\leq \sum_{j=0}^{m}\binom Nj\leq (N+1)^m .
+ m(d,N)=\min_{\HH\subseteq\bits^{[N]},\ \LD(\HH)=d}\Mtr(\HH).
 \]
-Here \(\binom Nj=0\) for \(j>N\). In particular the bound holds for a
-learner with worst-case transductive mistake bound \(m\).
-\end{theorem}
+Allowing at most $N$ instances gives the same value by padding with
+instances on which every function is zero. Throughout, logarithms have
+base two.
 
+\begin{thm}\label{main}
+For the absolute constant $c=1/8$, all integers $N\ge d\ge1$ satisfy
+\[
+ c\max\left\{\sqrt d,\frac{d}{\log_2(1+N/d)}\right\}
+ \ \le\ m(d,N)\ \le\
+ 728\max\left\{\sqrt d,\frac{d}{\log_2(1+N/d)}\right\}.
+\]
+The upper bound uses a class of exactly $2^d$ functions.
+\end{thm}
+
+For clarity, the upper bound is a design result. A class with $d$
+free bits and all other bits constant can force $d$ errors regardless of
+how large $N$ is, by announcing the $d$ free bits and always returning
+the opposite of the prediction.
+
+Chase, Hanneke, Moran and Shafer \cite[Section 3, item 2, p.~10]{chms} ask
+about this tradeoff, in particular whether a polynomial-size domain can
+achieve $O(\sqrt d)$ mistakes. The negative answer to the polynomial case
+is already implicit in the mistake-position coding argument of
+Ben-David, Kushilevitz and Mansour \cite[Section 4.3, Theorem 5, p.~58]{bkm}. The issue here
+is the matching construction. The upper bound of \cite{chms} uses about
+$2^d$ points. We retain its sparse off-path coding idea, but compress the
+query tree and replace the control of on-path errors by a uniform packing
+of prefixes. Neither polynomial running time nor a sharp leading constant
+(items 1 and 3 of that section) is asserted.
+
+\begin{cor}\label{consequence}
+For any sequence $N(d)\ge d$, the condition $m(d,N(d))=O(\sqrt d)$
+is equivalent to $\log_2 N(d)=\Omega(\sqrt d)$. If
+$N(d)=\Theta(d^a)$ for fixed $a>1$, the optimum is
+$\Theta(d/\log_2 d)$; for $N(d)=\Theta(d)$ it is $\Theta(d)$.
+\end{cor}
 \begin{proof}
-For every one of the \(2^d\) leaves of a shattered tree, choose one
-consistent hypothesis. Two distinct leaves separate at a common internal
-node. Their hypotheses disagree at the instance labeling that node, so the
-selected hypotheses are distinct. This proves the lower bound.
-
-Announce the enumeration \(x_1,\dots,x_N\) and fix the learner.
-For each \(h\in\mathcal H\), run it with labels \(h(x_i)\).
-Record the set \(S(h)\subseteq\{1,\dots,N\}\) of mistake positions.
-To decode a record, regenerate each prediction in order. At a position
-outside \(S(h)\), take the prediction as the label; inside \(S(h)\), take
-its flip. Feed each recovered label back to the learner. By
-induction, each simulated prediction equals the original prediction,
-since the public sequence and the earlier labels are the same; any earlier
-predictions or internal state are also reproduced by determinism.
-So the record determines the entire labeling of \(\mathcal X\), hence
-determines \(h\). Only records of size at most \(m\) occur.
-
-Finally, a subset of size at most \(m\) can be encoded by listing its
-elements in increasing order and padding to length \(m\) with zero, a
-symbol outside \(\{1,\dots,N\}\). This gives the last inequality.
+$\log_2(1+N/d)$ differs from $\log_2 N$ by at most $\log_2 d+1$, which is
+$o(\sqrt d)$. The rest follows by substitution.
 \end{proof}
 
-\section{Consequences}
-If \(d>0\), then \(N\geq d\) (since \(|\mathcal H|\leq 2^N\)) and
-\(m\geq 1\). The theorem gives
-\[
-  m \geq \frac{d}{\log_2(N+1)}.
-\]
-Thus \(N\leq A d^k\) for fixed constants \(A,k\) implies
-\(m=\Omega(d/\log d)\), which is not \(O(\sqrt d)\).
-Equivalently, \(m\leq C\sqrt d\) implies
-\(N+1\geq 2^{\sqrt d/C}\). This disproves the proposed polynomial-domain
-possibility without imposing a running-time restriction on the learner.
+\section{The known lower bounds}\label{sec:lower}
 
-A stronger finite-size bound retains the binomial sum. If \(1\leq m\leq N\),
-take \(x=m/N\). Since \(x^j\geq x^m\) for \(0\leq j\leq m\),
-\[
-  2^d\leq \sum_{j=0}^{m}\binom Nj
-  \leq x^{-m}(1+x)^N \leq (eN/m)^m .
-\]
-Consequently \(N\geq (m/e)2^{d/m}\). One can use any known upper bound
-on the number of mistakes for \(m\) here, as long as it is at most \(N\).
-The argument gives a necessary domain size, not a construction or a full
-characterization of achievable gaps.
+Here we give integer versions of the earlier lower bounds to keep the
+argument self-contained. Fix a height-$d$ shattered tree, and keep just
+one hypothesis for each binary path. They are all distinct. Any mistake
+bound $u$ for the original class holds also for this subclass.
 
-\begin{remark}[Independent route and scope]
-In the deterministic model, the transductive mistake bound is at least the
-VC dimension: announce the points of a shattered set and reveal the
-opposite of each prediction. Every resulting labeling is realizable.
-Sauer's lemma~\cite{sauer} then gives the same binomial upper bound.
-The direct encoding proof needs neither the Sauer lemma nor an adaptive
-adversary. For a randomized expected bound \(m\) on each fixed labeling,
-choose a target uniformly from \(\mathcal H\), independently of the coins.
-Markov's inequality gives probability at least one half of at most
-\(\lfloor 2m\rfloor\) mistakes (the case \(m=0\) is immediate).
-Conditional on any fixed random tape, at most
-\(\sum_{j=0}^{\lfloor 2m\rfloor}\binom Nj\) targets can have that many
-mistakes. Averaging yields
-\(2^{d-1}\leq \sum_{j=0}^{\lfloor 2m\rfloor}\binom Nj\), so the same
-polynomial-domain obstruction holds in that variant. The Lean artifact
-checks the deterministic argument, not this extension.
-\end{remark}
+We use the elementary estimate
+\begin{equation}\label{ratio}
+ \left(1+\frac1m\right)^s\le 2^d
+ \qquad (m\ge1,\enspace 0\le s\le d\lfloor m/2\rfloor).
+\end{equation}
+Indeed for $a=\lfloor m/2\rfloor$, Bernoulli's inequality gives
+$(m/(m+1))^a\ge 1-a/(m+1)\ge1/2$.
+
+\paragraph{The domain term.}
+For one fixed enumeration of the domain, a deterministic learner and
+the set of its mistake positions recover every hypothesis by replay.
+This is the coding argument of \cite[Section 4.3, Theorem 5, p.~58]{bkm}, here in fixed
+order. Weight a set of size $i$ by $m^{-i}$ for an integer $m\ge 1$.
+As the $2^d$ distinct codes have size at most $u$,
+\[
+ 2^d m^{-u}\le (1+1/m)^N .
+\]
+Write $\ell=\lfloor\log_2(1+N/d)\rfloor$ and set $m=2^{\ell+3}$.
+Then $2N\le d\lfloor m/2\rfloor$. Squaring and applying
+\eqref{ratio} yields $d\le2(\ell+3)u\le 8\log_2(1+N/d)\,u$.
+
+\paragraph{The square-root term.}
+We adapt the balanced splits of \cite[Appendix B, Algorithms 1--2]{chms}
+to a layered construction. Put $m=2^{u+2}$. Start with one state
+$(V,j)$ where $V$ consists of all $2^d$ paths and $j=0$.
+On every announced point, replace every state as follows:
+\begin{itemize}
+\item If both bit classes have size at least $|V|/(m+1)$, replace the
+state by both children, restricting to the appropriate bit and setting
+the new counter to $j+1$. Discard children with counter greater than $u$.
+\item Otherwise keep only the majority child, with counter unchanged.
+\end{itemize}
+The total charge $\sum 2^{u-j}$ over states never increases. There are
+therefore at most $2^u$ states, and all retained states are nonempty.
+At every step the following property holds: for every finite future
+sequence there is a retained state from which the learner can handle
+that sequence with at most $u-j$ more mistakes. This is true initially.
+For the inductive step prepend the current point to the given future
+sequence and take the corresponding state and strategy. In a balanced
+split answer against the strategy's prediction: each bit is realizable,
+so the strategy must have $j<u$, and the resulting child works.
+Otherwise give the majority label. Whether the learner was right or
+wrong, the continuation costs at most $u-j$ more mistakes. Thus in particular the frontier cannot vanish.
+
+Process the tree in $d$ layers. Before layer $i$ (starting at zero),
+the paths in each state agree on the first $i$ bits. Announce one
+level-$i$ query for each current state, using that state's shared prefix,
+and apply the update to every state at every query. Descendants remain
+inside their ancestor, so its query fixes the next bit for all its
+surviving descendants. These choices are determined before interaction
+with a learner, not by past learner predictions. After all layers
+there is a singleton state and the number $t$ of queries is at most
+$d\,2^u$. Along its ancestry each balanced step retains a fraction
+at least $1/(m+1)$ and every other step at least $m/(m+1)$. Hence
+\[
+  2^d \le (m+1)^u(1+1/m)^t.
+\]
+Since $2t\le d\lfloor m/2\rfloor$, squaring and using \eqref{ratio}
+gives $d\le 2(u+3)u$. Thus $u\ge1$ and $d\le8u^2$, as required.
+
+\section{A compressed block}\label{sec:block}
+
+We construct a block with $h=k^2$ query levels. The following parameters
+are chosen for slack, not to optimize constants:
+\[
+ k\in\mathbb N,\quad k\ge16,\qquad
+ h=k^2,\quad q=2^{6k},\quad R=2^{2k},\quad T=2k,\quad p=2^{-k}.
+\]
+The domain $X=\{0,\ldots,h-1\}\times[q]$ has size
+$D=hq\le 2^{7k}$. We use $2T\le R\le D$ and
+$R-h\ge 2\cdot 2^k h$. Indeed $2^k\ge3k^2$ holds at 16 and is preserved
+by increasing $k$ since $(k+1)^2\le2k^2$.
+
+For each binary string $v$ of length $i<h$, draw a bucket
+$\lambda(v)\in[q]$ independently and uniformly. The instance at $v$ is
+$x_v=(i,\lambda(v))$. For each $b\in\bits^h$ let
+\[
+ U_b=\{b_{<i}:0\le i<h\},\qquad P_b=\{x_v:v\in U_b\}.
+\]
+Here bits are indexed from zero and $b_{<i}$ consists of the first $i$
+bits. Thus $U_b$ is a set of \emph{nodes}, whereas $P_b$ is a set of
+\emph{instances}. The map between them is injective on each path, but
+not necessarily on their union. Define $f_b(x_{b_{<i}})=b_i$. On
+$X\setminus P_b$ assign independent Bernoulli-$p$ bits, independently
+across all pairs $(b,x)$ and conditionally on the buckets. The functions
+are distinct by the first divergent bit, so the resulting class has
+size $2^h$ and Littlestone dimension exactly $h$.
+
+\begin{lem}[Uniform compression and list bounds]\label{good}
+There is a choice of buckets and labels with all three properties:
+\begin{enumerate}
+\item[(P)] For every $S\subset X$, $|S|=R$, there is no ordered list of
+$R$ paths $b^1,\ldots,b^R$ in which each $b^j$ contributes at least $T$
+nodes $v$ satisfying
+\[
+ v\in U_{b^j}\setminus\bigcup_{a<j}U_{b^a},\qquad x_v\in S.
+\]
+\item[(L)] For every such $S$ and every $y:S\to\bits$, fewer than $R$
+functions agree with $y$ on $S$.
+\item[(A)] For every $A\subset X$ of size $2T$, fewer than $R$ indices
+$b$ satisfy both $f_b|_A\equiv1$ and $|A\cap P_b|\le T$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (P), fix $S$ and the ordered paths. If they witness failure, record
+for each path an ordered tuple of $T$ hit instances from $S$, using its
+fresh nodes. There are at most $R^{TR}$ such records. Each recorded
+instance specifies its level, hence a unique node on the corresponding
+fixed path, and specifies its bucket. Invalid records can be discarded:
+the levels on a path must be distinct and all indicated nodes must be
+fresh there. Therefore each valid record constrains exactly $TR$
+\emph{distinct node hashes}, even if two indicated instances are equal
+on different paths. Its probability is $q^{-TR}$. The union bound gives
+\[
+ \PP(\neg\mathrm{P})\le D^R 2^{hR}(R/q)^{TR}
+       \le 2^{(7k-7h)R}.
+\]
+In particular this estimate does not assume that a greedy choice made
+after observing the buckets is independent of them.
+
+For (L), condition on any bucket assignment. For a fixed $S,y,b$, at
+least $R-h$ positions are off the path. Thus the probability of agreement
+is at most $(1-p)^{R-h}\le 2^{-2h}$, since
+$(1-1/m)^m\le e^{-1}<1/2$ for $m=2^k$. For $R$ fixed distinct indices
+the corresponding random labels are independent. Taking the union over
+sets, patterns, and ordered distinct indices gives
+\[
+ \PP(\neg\mathrm{L}\mid\lambda)
+       \le D^R2^R 2^{hR}2^{-2hR}\le 2^{(7k+1-h)R}.
+\]
+For (A), again condition on the buckets. Any eligible path needs at
+least $T$ independent positive off-path labels on $A$, an event of
+probability at most $p^T=2^{-2h}$. The same argument gives
+\[
+ \PP(\neg\mathrm{A}\mid\lambda)
+       \le D^{2T}2^{hR}2^{-2hR}\le 2^{(7k-h)R}.
+\]
+The conditional estimates are uniform in $\lambda$. Since each bound
+is at most $2^{-2R}$, their sum is less than one.
+\end{proof}
+
+\section{From an announced prefix to a learner}
+
+Fix one realization in Lemma~\ref{good}. Ignore repeated queries and
+answer them from memory. For the announced sequence take the first $R$
+distinct instances or, if there are fewer, extend the set of all distinct
+queries to size $R$ by arbitrary unused instances. Denote this set by $S$.
+The extension is used only to define the learner, never to request labels.
+
+Starting with an empty list, greedily append a path whenever it contributes
+at least $T$ fresh hits as in (P). The process stops with fewer than $R$
+paths. If no path was selected, add an arbitrary one. Call the resulting
+family $C$; adding a path does not increase the remaining fresh hits.
+For each $c\in C$, $0\le j<h$, form the expert $g_{c,j}$ that is one
+precisely at the instances $x_{c_{<i}}$ with $i<j$ and $c_i=1$.
+There are $M=h|C|\le hR\le 2^{3k}$ experts, counted with multiplicity.
+
+\begin{lem}[One-sided cover]\label{cover}
+Each path $b$ can be assigned to an expert $g$ such that $g\le f_b$
+everywhere and
+\[
+ |\{x\in S\cap P_b:g(x)=0,\ f_b(x)=1\}|\le T .
+\]
+\end{lem}
+\begin{proof}
+Let $j$ be the largest level of a node of $U_b$ belonging to any selected
+path. This exists because the root is shared. Take $c\in C$ containing
+that very node. For $i<j$, the prefixes and bits of $b,c$ agree, so
+$g_{c,j}$ only predicts one on genuine on-path positives of $b$.
+All nodes strictly after $j$ are fresh, giving at most $T-1$ hits in $S$.
+At level $j$ itself the two bits may disagree even though the node is
+shared, so we truncate \emph{before} that level and allow one further
+miss. This proves the claim. Equal bucket labels of distinct nodes never
+count as a shared node in this argument.
+\end{proof}
+
+The lemma does not bound off-path errors. We now use a stopping test that
+does not need to know which instances are on the target path.
+
+\begin{lem}[Adaptive decoding]\label{alarm}
+Suppose the revealed distinct instances form a set $B\subseteq S$. If
+every expert made at least $2T$ errors on $B$, the version space of
+consistent hypotheses has size at most $MR$.
+\end{lem}
+\begin{proof}
+Partition the surviving paths by the assigned expert of Lemma~\ref{cover}.
+In any nonempty group, a prediction of one by its expert is correct:
+each member agrees with the observations and dominates the expert.
+Consequently all errors of the expert are observed positives with
+prediction zero. Choose a \emph{single} set $A$ of $2T$ such errors for
+the group. For each member $b$, all labels there are one and at most $T$
+of these instances lie on $P_b$ by Lemma~\ref{cover}. By (A) the group
+has size less than $R$. Sum over the experts. No independence of this
+data-dependent $A$ is needed.
+\end{proof}
+
+\begin{prop}\label{block}
+The block has $\Mtr(\HH)\le 26k$.
+\end{prop}
+\begin{proof}
+Start all experts with weight one. Predict the weighted majority
+(break ties toward zero) and halve the weight of each incorrect expert
+after each new label. Stop this phase at the first of: every expert
+has made at least $2T$ errors; labels for $R$ distinct instances have arrived; the
+sequence ends. If at least one label arrived, some expert had fewer
+than $2T$ errors just before the last step of the phase, and hence has
+at most $2T$ errors at its end. This holds trivially if there were no
+labels. Each learner mistake multiplies total weight by at most $3/4$,
+and weight never increases. Thus for $a$ learner mistakes in this phase,
+\[
+ 2^{-2T}\le M(3/4)^a,\qquad
+ a\le 3(\log_2 M+2T)\le 21k,
+\]
+using $(3/4)^3<1/2$.
+If distinct queries remain, either Lemma~\ref{alarm} or (L) bounds the
+version space by $MR\le2^{5k}$. Predict the unweighted majority of the
+survivors and remove inconsistent functions. Each mistake halves their
+number, and realizability ensures that at least one remains. This costs
+at most $5k$ further mistakes. All choices can be deterministic and use
+only the announced sequence and the labels already seen.
+\end{proof}
+
+\section{All dimensions and domain sizes}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Put $L=\log_2(1+N/d)$ and $k=\lfloor\min\{\sqrt d,L/7\}\rfloor$.
+If $k<16$, take arbitrary labelings on $d$ points and zero elsewhere;
+the cost $d$ is at most $112\max\{\sqrt d,d/L\}$, since either
+$\sqrt d<16$ or $L<112$.
+
+Otherwise $q=2^{6k}\le2^{7k}-1\le N/d$.
+Split $d$ into $\lceil d/k^2\rceil$ parts of size $k^2$ except possibly
+the last. For a shorter part $1\le r<k^2$, keep functions indexed by
+$r$-bit strings extended by zeros and restrict to the first $r$ levels.
+This gives exactly $2^r$ functions on $rq$ points and dimension $r$
+by the shattered prefix tree. The full learner still works: the shorter
+sequence is a legitimate sequence on the original block and all its
+labels remain realizable there.
+
+Take the product on disjoint instance sets, with each function choosing
+one local function independently in each block. Concatenating the
+shattered trees gives $d$ levels, and cardinality $2^d$ prevents any more.
+The domain uses exactly $dq\le N$ points; pad by constant zeros.
+The announced global sequence gives each local learner its entire
+subsequence in advance. Interleaving these learners costs at most
+\[
+ 26k\left\lceil d/k^2\right\rceil\le 52d/k
+       \le728\max\{\sqrt d,d/L\},
+\]
+where $k^2\le d$ and $k\ge\min\{\sqrt d,L\}/14$.
+\end{proof}
+
+\paragraph{Finite checks.}
+The accompanying integer replay enumerates all $2{,}048$ two-level
+two-bucket hash and label completions and tests every full query order
+and realizable labeling. It checks $49{,}472$ maximal cover families on
+three levels, including the case when the shared node itself must count
+as a missed positive. A separate all-colliding example has a positive
+list bound of two but a full-prefix list of thirty: the two stopping
+conditions are not interchangeable. These finite checks stress the
+argument, not the asymptotic existence claim, which rests on
+Lemma~\ref{good}.
+
+\paragraph{Formal scope.}
+The proof files use integer counts instead of probability measures.
+They first exclude bad hash records, then bad label records for that
+fixed hash. In particular the construction does not assume access to a
+hash family satisfying a conjectural list bound. The theorem
+\texttt{Compressed.optimum} exhibits the least feasible mistake cap $u$
+over all designs with parameters $(d,N)$, and proves
+\[
+ d\le8u^2,\qquad d\le8\ell u,\qquad
+ u\min\{\lfloor\sqrt d\rfloor+1,\ell+1\}\le728d,\qquad
+ \ell=\lfloor\log_2(1+N/d)\rfloor.
+\]
+The integer logarithm there uses integer division: a power of two is
+at most $1+N/d$ exactly when it is at most $1+\lfloor N/d\rfloor$.
+Theorem~\ref{main} follows by rounding. In the formal game every finite
+announcement has its own winning decision tree. These trees combine
+into a deterministic strategy because the entire announcement is
+available at the outset. Conversely any learner restricts to such trees.
+The conversion to real-valued bounds and the asymptotic corollary are
+given on paper.
+
+\paragraph{Provenance.}
+The earlier version of this project treated only the polynomial-domain
+obstruction. The new result is the matching upper construction for
+the full range of domain sizes. This AI-assisted preprint has not been
+externally peer reviewed.
 
 \begin{thebibliography}{9}
-\bibitem{chase}
-Zachary Chase, Steve Hanneke, Shay Moran, and Jonathan Shafer.
-\newblock Optimal Mistake Bounds for Transductive Online Learning.
-\newblock \emph{Advances in Neural Information Processing Systems}, 38,
-2025. \href{https://doi.org/10.52202/085713-5090}{doi:10.52202/085713-5090}.
 \bibitem{bkm}
-Shai Ben-David, Eyal Kushilevitz, and Yishay Mansour.
-\newblock Online Learning versus Offline Learning.
-\newblock \emph{Machine Learning}, 29:45--63, 1997.
-\href{https://doi.org/10.1023/A:1007465907571}{doi:10.1023/A:1007465907571}.
-\bibitem{sauer}
-Norbert Sauer.
-\newblock On the density of families of sets.
-\newblock \emph{Journal of Combinatorial Theory, Series A}, 13(1):145--147,
-1972. \href{https://doi.org/10.1016/0097-3165(72)90019-2}{doi:10.1016/0097-3165(72)90019-2}.
+S.~Ben-David, E.~Kushilevitz, and Y.~Mansour.
+\href{https://doi.org/10.1023/A:1007465907571}{Online learning versus offline learning}.
+\emph{Machine Learning} 29 (1997), 45--63.
+\bibitem{chms}
+Z.~Chase, S.~Hanneke, S.~Moran, and J.~Shafer.
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/df59090e951681e0f98d40f131c4b628-Abstract-Conference.html}{Optimal mistake bounds for transductive online learning}.
+\emph{Advances in Neural Information Processing Systems} 38 (2025).
+See Section~3, item~2, Definition~A.6 and Theorem~B.1.
 \end{thebibliography}
 \end{document}
+

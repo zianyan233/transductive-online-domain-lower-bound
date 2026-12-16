@@ -1,10 +1,33 @@
-n=0: 1 strategies; inverse and binomial layers exact
-n=1: 2 strategies; inverse and binomial layers exact
-n=2: 8 strategies; inverse and binomial layers exact
-n=3: 128 strategies; inverse and binomial layers exact
-n=4: 32768 strategies; inverse and binomial layers exact
-n=0: 1 nonempty classes, 1 exact equalities
-n=1: 3 nonempty classes, 3 exact equalities
-n=2: 15 nonempty classes, 5 exact equalities
-n=3: 255 nonempty classes, 9 exact equalities
-PASS: 525349 strategy/label pairs and 274 classes
+{
+  "status": "PASS",
+  "counts": {
+    "alarm": 92162,
+    "binomial_checks": 4656,
+    "cannot_replace_T_by_T_minus_one": 25840,
+    "coding_injections": 67584,
+    "complete_two_trees": 2048,
+    "discarded_over_budget": 4110,
+    "distinct_steps": 1081824,
+    "early_alarm": 38914,
+    "early_alarm_nontrivial_list": 20322,
+    "empty_cover": 9664,
+    "endpoint_checks": 87445,
+    "fresh_aliases": 59264,
+    "frontier_refutations": 2051,
+    "full_prefix": 231454,
+    "imbalanced_nonzero": 1,
+    "layered_cases": 4100,
+    "malicious_full_list": 30,
+    "malicious_positive_list": 2,
+    "max_prefix_errors": 4,
+    "max_suffix_errors": 4,
+    "memoized_repeats": 96,
+    "plays": 270368,
+    "product_games": 5760,
+    "rounding_checks": 46485,
+    "scale_checks": 4081,
+    "three_cover_families": 49472,
+    "tight_one_sided_cover": 60584,
+    "two_good": 1936
+  }
+}
